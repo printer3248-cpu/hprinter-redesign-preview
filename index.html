@@ -105,33 +105,53 @@
         </div>
 
         <div class="calc-step">
-          <div class="calc-label"><span>필요한 출력</span></div>
-          <div class="seg seg-4" role="group" aria-label="출력 유형 선택">
-            <button type="button" data-group="need" data-val="mono" aria-pressed="false">흑백 문서</button>
-            <button type="button" data-group="need" data-val="color" aria-pressed="true">컬러 인쇄</button>
-            <button type="button" data-group="need" data-val="a3" aria-pressed="false">A3 자료·도면</button>
-            <button type="button" data-group="need" data-val="plotter" aria-pressed="false">A0·A1 플로터</button>
+          <div class="calc-label"><span>장비 방식</span><small>고른 방식 안에서 출력량에 맞춰 추천</small></div>
+          <div class="seg seg-3" role="group" aria-label="장비 방식 선택">
+            <button type="button" data-group="type" data-val="inkjet" aria-pressed="true">잉크젯</button>
+            <button type="button" data-group="type" data-val="laser" aria-pressed="false">레이저</button>
+            <button type="button" data-group="type" data-val="plotter" aria-pressed="false">A0·A1 플로터</button>
           </div>
+        </div>
+
+        <div class="calc-step calc-paper" id="paperStep">
+          <div class="calc-row">
+            <div>
+              <div class="calc-label"><span>용지</span></div>
+              <div class="seg seg-2" role="group" aria-label="용지 선택">
+                <button type="button" data-group="paper" data-val="A4" aria-pressed="true">A4</button>
+                <button type="button" data-group="paper" data-val="A3" aria-pressed="false">A3</button>
+              </div>
+            </div>
+            <div>
+              <div class="calc-label"><span>팩스</span></div>
+              <div class="seg seg-2" role="group" aria-label="팩스 필요 여부">
+                <button type="button" data-group="fax" data-val="no" aria-pressed="true">불필요</button>
+                <button type="button" data-group="fax" data-val="yes" aria-pressed="false">필요</button>
+              </div>
+            </div>
+          </div>
+          <p class="calc-hint">잉크젯 복합기는 팩스 무료 · 대형 A3 레이저 복합기에만 팩스 옵션 +10,000원</p>
         </div>
 
         <div class="calc-step calc-vol" id="volStep">
           <div class="calc-label"><span>월 출력량</span><b id="volOut">500매</b></div>
-          <input class="range" type="range" id="volRange" min="100" max="3000" step="100" value="500" aria-label="월 출력량">
-          <div class="range-scale"><span>100매</span><span>1,000매</span><span>3,000매</span></div>
+          <input class="range" type="range" id="volRange" min="100" max="5000" step="100" value="500" aria-label="월 출력량">
+          <div class="range-scale"><span>100매</span><span>1,000매</span><span>3,000매</span><span>5,000매</span></div>
         </div>
 
         <div class="calc-result" id="calcResult" aria-live="polite">
-          <div class="res-top"><span>추천 기종</span><em id="resFor">일반 사무실 · 컬러 인쇄 · 월 500매</em></div>
+          <div class="res-top"><span>추천 기종</span><em id="resFor">일반 사무실 · 잉크젯 · A4 · 월 500매</em></div>
           <div class="res-main">
-            <div class="res-thumb"><img id="resImg" src="assets/products/p78.jpg" alt="HP 오피스젯 8710 A4 무한잉크 복합기" width="78" height="78"></div>
+            <div class="res-thumb"><img id="resImg" src="assets/products/p946.jpg" alt="HP 오피스젯 프로 9010 A4 무한잉크 복합기" width="78" height="78"></div>
             <div class="res-info">
               <div class="res-brand" id="resBrand">HP</div>
-              <div class="res-name" id="resName">HP 오피스젯 8710 A4 무한잉크 복합기</div>
-              <div class="res-price"><span class="num" id="resNum">30,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
+              <div class="res-name" id="resName">HP 오피스젯 프로 9010 A4 무한잉크 복합기</div>
+              <div class="res-price"><span class="num" id="resNum">30,000</span><span class="unit">원 / 월</span><small id="resVat">VAT 별도</small></div>
             </div>
           </div>
-          <div class="res-specs" id="resSpecs"><span>월 500매</span><span>3년 약정</span><span>팩스 내장</span></div>
-          <p class="res-reason" id="resReason">월 500매가 포함된 A4 무한잉크 복합기. 팩스가 내장돼 사무실 공용기로 적합합니다.</p>
+          <div class="res-specs" id="resSpecs"><span>월 1,000매 미만 추천</span><span>기본 500매 · 3년 약정</span><span>A4 무한잉크 복합기</span><span>팩스 무료</span></div>
+          <p class="res-reason" id="resReason">월 1,000매 미만 A4 잉크젯은 HP 9010을 추천합니다. 기본 500매·3년 약정 기준이며, 잉크젯 복합기는 팩스가 추가 요금 없이 무료로 제공됩니다.</p>
+          <p class="res-warn" id="resWarn" hidden></p>
           <p class="res-tip" id="resTip">일반 사무실 팁 · 포함 매수와 초과 단가를 먼저 비교하세요. 보증금 0원·설치비 0원은 모든 기종 공통입니다.</p>
           <div class="res-addon" id="resAddon" hidden></div>
           <div class="res-alts" id="resAlts" aria-label="다른 추천 기종"></div>
@@ -142,7 +162,7 @@
           <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">이 조건으로 견적·상담 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10M8.8 3.8L13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-outline" href="tel:01029669719"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.7 2.3 6.3 4.9c.2.4.2.8-.1 1.1l-.9.9c.7 1.4 1.8 2.5 3.2 3.2l.9-.9c.3-.3.7-.4 1.1-.1l2.6 1.6c.5.3.7.9.4 1.4l-.5 1c-.3.5-.9.8-1.5.7C6.9 13.1 2.9 9.1 2.2 4.8c-.1-.6.2-1.2.7-1.5l1-.5c.3-.2.6-.3.8-.5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg> 010-2966-9719</a>
         </div>
-        <p class="calc-note">모든 요금은 VAT 별도 · 3년 약정 기준(엡손 L6191 5년, PC·노트북 최소 2년) · 보증금 0원 · 설치·출장·회수비 0원</p>
+        <p class="calc-note">모든 요금은 VAT 별도 · 3년 약정·기본 매수 기준(엡손 L6191 5년, PC·노트북 최소 2년) · 팩스 옵션은 대형 A3 레이저만 +10,000원(잉크젯 무료) · 보증금 0원 · 설치·출장·회수비 0원</p>
       </section>
     </div>
   </section>
@@ -182,14 +202,14 @@
           <span class="cat-ic"><img src="assets/products/p2246.jpg" alt="엡손 L6191 A4 컬러 무한잉크 복합기" width="56" height="56"></span>
           <span class="cat-name">A4 컬러 복합기</span>
           <span class="cat-price">25,000<small>원~</small></span>
-          <span class="cat-desc">무한잉크·컬러 레이저 4종<br>엡손 L6191 · HP 8710</span>
+          <span class="cat-desc">무한잉크·컬러 레이저 5종<br>HP 9010 · HP 8710 · 엡손 L6191</span>
         </button>
-        <button type="button" class="cat reveal" data-filter="a3" aria-label="A3 컬러 복합기 40,000원부터 — 해당 라인업 보기">
+        <button type="button" class="cat reveal" data-filter="a3" aria-label="A3 컬러 복합기 35,000원부터 — 해당 라인업 보기">
           <span class="cat-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4.4 3H9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="cat-ic"><img src="assets/products/p786.jpg" alt="HP 오피스젯 7740 A3 무한잉크 복합기" width="56" height="56"></span>
           <span class="cat-name">A3 컬러 복합기</span>
-          <span class="cat-price">40,000<small>원~</small></span>
-          <span class="cat-desc">HP 7740 · 신도리코 D321<br>캐논 iR C3226</span>
+          <span class="cat-price">35,000<small>원~</small></span>
+          <span class="cat-desc">HP 7720·7740 · 신도리코 D321/D450<br>리코 C2000 · 캐논 iR C3226</span>
         </button>
         <button type="button" class="cat reveal" data-filter="plotter" aria-label="A0/A1 플로터 60,000원부터 — 해당 라인업 보기">
           <span class="cat-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4.4 3H9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -208,7 +228,7 @@
       <div class="lineup-bar reveal">
         <p><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3.3 3.3L13 4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> <span><b>보증금 0원 · 설치·출장·회수비 0원</b> — 모든 기종 공통 조건입니다.</span></p>
         <div class="bar-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-filter-jump="all">전체 기종 보기 (16종)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-filter-jump="all">전체 기종 보기 (20종)</button>
           <a class="btn btn-outline btn-sm" href="#calc">30초 맞춤 가이드</a>
           <a class="btn btn-outline btn-sm" href="https://forms.gle/DazcKm6tHZJGzyG36" target="_blank" rel="noopener">무료 견적·상담</a>
         </div>
@@ -227,7 +247,7 @@
         </div>
         <div class="sec-side"><a class="text-link" href="https://hprinter.co.kr/product/list.html?cate_no=159" target="_blank" rel="noopener">렌탈상품 전체 보기 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4.4 3H9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
-      <div class="tabs" role="tablist" aria-label="기종 종류 필터"><button type="button" class="tab" role="tab" data-cat="all" aria-selected="true" tabindex="0">전체 <span class="cnt">16</span></button><button type="button" class="tab" role="tab" data-cat="mono" aria-selected="false" tabindex="-1">흑백·소형 <span class="cnt">1</span></button><button type="button" class="tab" role="tab" data-cat="color-a4" aria-selected="false" tabindex="-1">컬러 A4 <span class="cnt">4</span></button><button type="button" class="tab" role="tab" data-cat="a3" aria-selected="false" tabindex="-1">A3·대형 <span class="cnt">3</span></button><button type="button" class="tab" role="tab" data-cat="plotter" aria-selected="false" tabindex="-1">플로터 <span class="cnt">4</span></button><button type="button" class="tab" role="tab" data-cat="pc" aria-selected="false" tabindex="-1">PC·노트북 <span class="cnt">4</span></button></div>
+      <div class="tabs" role="tablist" aria-label="기종 종류 필터"><button type="button" class="tab" role="tab" data-cat="all" aria-selected="true" tabindex="0">전체 <span class="cnt">20</span></button><button type="button" class="tab" role="tab" data-cat="mono" aria-selected="false" tabindex="-1">흑백·소형 <span class="cnt">1</span></button><button type="button" class="tab" role="tab" data-cat="color-a4" aria-selected="false" tabindex="-1">컬러 A4 <span class="cnt">5</span></button><button type="button" class="tab" role="tab" data-cat="a3" aria-selected="false" tabindex="-1">A3·대형 <span class="cnt">6</span></button><button type="button" class="tab" role="tab" data-cat="plotter" aria-selected="false" tabindex="-1">플로터 <span class="cnt">4</span></button><button type="button" class="tab" role="tab" data-cat="pc" aria-selected="false" tabindex="-1">PC·노트북 <span class="cnt">4</span></button></div>
       <div class="pgrid" id="productGrid">
         <article class="pcard reveal" data-cat="mono">
           <div class="pcard-media">
@@ -300,6 +320,29 @@
         </article>
         <article class="pcard reveal" data-cat="color-a4">
           <div class="pcard-media">
+            <div class="pcard-chips"><span class="chip chip-solid">A4</span><span class="chip">컬러</span><span class="chip">무한잉크</span><span class="chip">팩스 무료</span></div>
+            <img src="assets/products/p946.jpg" alt="HP 오피스젯 프로 9010 A4 무한잉크 복합기" width="320" height="240">
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-brand">HP</span>
+            <h3>HP 오피스젯 프로 9010 A4 무한잉크 복합기</h3>
+            <p class="pcard-tag">월 1,000매 미만 A4 소량 출력</p>
+            <dl class="spec">
+              <div><dt>기본 매수</dt><dd>월 500매 (1,500·3,000매 옵션)</dd></div>
+              <div><dt>약정</dt><dd>3년 약정</dd></div>
+              <div><dt>초과 단가</dt><dd>초과 흑백 10원 · 컬러 단가 상담</dd></div>
+            </dl>
+            <div class="pcard-foot">
+              <div class="price"><span class="num">30,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
+              <div class="pcard-btns">
+                <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=946" target="_blank" rel="noopener">상세보기</a>
+                <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="pcard reveal" data-cat="color-a4">
+          <div class="pcard-media">
             <div class="pcard-chips"><span class="chip chip-solid">A4</span><span class="chip">컬러</span><span class="chip">팩스</span></div>
             <img src="assets/products/p914.jpg" alt="캐논 GX7192 A4 무한잉크 복합기" width="320" height="240">
           </div>
@@ -339,6 +382,29 @@
               <div class="price"><span class="num">40,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
               <div class="pcard-btns">
                 <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=1067" target="_blank" rel="noopener">상세보기</a>
+                <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="pcard reveal" data-cat="a3">
+          <div class="pcard-media">
+            <div class="pcard-chips"><span class="chip chip-solid">A3</span><span class="chip">컬러</span><span class="chip">무한잉크</span></div>
+            <img src="assets/products/p801.jpg" alt="HP 오피스젯 7720 A3 무한잉크 복합기" width="320" height="240">
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-brand">HP</span>
+            <h3>HP 오피스젯 7720 A3 무한잉크 복합기</h3>
+            <p class="pcard-tag">가벼운 A3 인쇄 — A3 스캔 불가 · 용지함 1개</p>
+            <dl class="spec">
+              <div><dt>기본 매수</dt><dd>월 500매 (1,500·3,000매 옵션)</dd></div>
+              <div><dt>약정</dt><dd>3년 약정</dd></div>
+              <div><dt>특징</dt><dd>A3 인쇄 가능 · A3 스캔 불가 · 용지함 1개</dd></div>
+            </dl>
+            <div class="pcard-foot">
+              <div class="price"><span class="num">35,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
+              <div class="pcard-btns">
+                <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=801" target="_blank" rel="noopener">상세보기</a>
                 <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
               </div>
             </div>
@@ -392,6 +458,29 @@
         </article>
         <article class="pcard reveal" data-cat="a3">
           <div class="pcard-media">
+            <div class="pcard-chips"><span class="chip chip-solid">A3</span><span class="chip">컬러 레이저</span><span class="chip">신품</span></div>
+            <img src="assets/products/p910.jpg" alt="리코 IM C2000 A3 컬러 레이저 복합기" width="320" height="240">
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-brand">RICOH</span>
+            <h3>리코 IM C2000 A3 컬러 레이저 복합기</h3>
+            <p class="pcard-tag">화질 좋은 디자인·마케팅용 대형 컬러 레이저</p>
+            <dl class="spec">
+              <div><dt>기본 매수</dt><dd>흑백 1,000매 · 컬러 100매</dd></div>
+              <div><dt>약정</dt><dd>3년 약정</dd></div>
+              <div><dt>초과·옵션</dt><dd>흑백 10원 · 컬러 100원 · 팩스 옵션 +10,000원</dd></div>
+            </dl>
+            <div class="pcard-foot">
+              <div class="price"><span class="num">70,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
+              <div class="pcard-btns">
+                <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=910" target="_blank" rel="noopener">상세보기</a>
+                <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="pcard reveal" data-cat="a3">
+          <div class="pcard-media">
             <div class="pcard-chips"><span class="chip chip-solid">A3</span><span class="chip">컬러 레이저</span><span class="chip">자동 양면·ADF</span></div>
             <img src="assets/products/p595.jpg" alt="캐논 iR C3226 A3 컬러 레이저 복합기" width="320" height="240">
           </div>
@@ -408,6 +497,29 @@
               <div class="price"><span class="num">90,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
               <div class="pcard-btns">
                 <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=595" target="_blank" rel="noopener">상세보기</a>
+                <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="pcard reveal" data-cat="a3">
+          <div class="pcard-media">
+            <div class="pcard-chips"><span class="chip chip-solid">A3</span><span class="chip">컬러 레이저</span><span class="chip">고속·대량</span></div>
+            <img src="assets/products/p799.jpg" alt="신도리코 D450 A3 컬러 레이저 복합기" width="320" height="240">
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-brand">SINDOH</span>
+            <h3>신도리코 D450 A3 컬러 레이저 복합기</h3>
+            <p class="pcard-tag">학원·대량 출력용 빠른 A3 컬러 레이저</p>
+            <dl class="spec">
+              <div><dt>기본 매수</dt><dd>흑백 1,000매 · 컬러 100매</dd></div>
+              <div><dt>약정</dt><dd>3년 약정</dd></div>
+              <div><dt>초과·옵션</dt><dd>흑백 10원 · 컬러 100원 · 팩스 옵션 +10,000원</dd></div>
+            </dl>
+            <div class="pcard-foot">
+              <div class="price"><span class="num">100,000</span><span class="unit">원 / 월</span><small>VAT 별도</small></div>
+              <div class="pcard-btns">
+                <a class="btn btn-outline" href="https://hprinter.co.kr/product/detail.html?product_no=799" target="_blank" rel="noopener">상세보기</a>
                 <a class="btn btn-primary" href="https://pf.kakao.com/_xkpHxnxb/chat" target="_blank" rel="noopener">견적·상담</a>
               </div>
             </div>
