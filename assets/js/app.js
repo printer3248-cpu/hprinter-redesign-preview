@@ -154,6 +154,23 @@
     t1600:   { key: "t1600",   short: "HP T1600",       brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T1600 A0 도면플로터",         price: 140000, img: "assets/products/p2240.jpg?v=20261229", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] }
   };
 
+  // 추가 매수 요금 (2026-12-29 사용자 확정 기준) — 컬러 출력량 기준
+  //  · 잉크젯: 기본 매수 초과 시 1,000매마다 +10,000원 (HP 9010·8710·7720·7740·GX7192 500매 / 엡손 L6191 100매)
+  //  · 컬러 레이저: 기본 컬러 100매 초과 시 100매마다 +8,000원 (교세라 5526·신도리코 D321·리코 C2000·캐논 C3226·신도리코 D450)
+  //  · 캐논 흑백 소형(mono)·플로터는 추가 매수 요금 없음
+  //    inc = 기본 포함 컬러 매수, unit = 과금 단위 매수, fee = 단위당 추가 요금
+  P.l6191.over   = { inc: 100, unit: 1000, fee: 10000 };
+  P.hp9010.over  = { inc: 500, unit: 1000, fee: 10000 };
+  P.hp8710.over  = { inc: 500, unit: 1000, fee: 10000 };
+  P.gx7192.over  = { inc: 500, unit: 1000, fee: 10000 };
+  P.hp7720.over  = { inc: 500, unit: 1000, fee: 10000 };
+  P.hp7740.over  = { inc: 500, unit: 1000, fee: 10000 };
+  P.kyo5526.over = { inc: 100, unit: 100,  fee: 8000 };
+  P.d321.over    = { inc: 100, unit: 100,  fee: 8000 };
+  P.c2000.over   = { inc: 100, unit: 100,  fee: 8000 };
+  P.c3226.over   = { inc: 100, unit: 100,  fee: 8000 };
+  P.d450.over    = { inc: 100, unit: 100,  fee: 8000 };
+
   var IND = {
     office:       { label: "일반 사무실",   tip: "포함 매수와 초과 단가를 먼저 비교하세요. 보증금 0원·설치비 0원은 모든 기종 공통입니다." },
     hospital:     { label: "병원·의원",     tip: "처방전·진료 서류는 흑백, 안내문만 컬러 — 대기 시간을 줄이는 빠른 첫 장이 중요합니다." },
@@ -239,6 +256,7 @@
     var elTip = d.getElementById("resTip");
     var elAddon = d.getElementById("resAddon");
     var elAlts = d.getElementById("resAlts");
+    var elBreak = d.getElementById("resBreak");
     var elFor = d.getElementById("resFor");
     var elVat = d.getElementById("resVat");
     var volInput = d.getElementById("volRange");
@@ -250,7 +268,12 @@
 
     function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
     function faxFeeOf(p) { return (state.fax && p.fax === "option") ? FAX_FEE : 0; }
-    function priceOf(k) { return P[k].price + faxFeeOf(P[k]); }
+    // 추가 매수 요금: 컬러 출력량(vol)이 기본 포함 매수(inc)를 넘은 만큼 과금 단위(unit)마다 fee
+    function overFeeOf(p) {
+      if (!p.over) return 0;
+      return Math.floor(Math.max(0, state.vol - p.over.inc) / p.over.unit) * p.over.fee;
+    }
+    function priceOf(k) { return P[k].price + faxFeeOf(P[k]) + overFeeOf(P[k]); }
 
     function render() {
       var rec = recommend(state);
@@ -262,7 +285,25 @@
       elImg.alt = pr.name;
       elName.textContent = pr.name;
       elBrand.textContent = pr.brand;
-      elNum.textContent = fmt(priceOf(mainKey));
+      var ovFee = overFeeOf(pr);
+      var faxFee = faxFeeOf(pr);
+      elNum.textContent = fmt(pr.price + ovFee + faxFee);
+
+      // 가격 아래 내역: 기본 X원 + 추가 매수 Y원 (+ 팩스 Z원) = 합계
+      if (elBreak) {
+        var brParts = ["기본 " + fmt(pr.price) + "원", "추가 매수 " + fmt(ovFee) + "원"];
+        if (faxFee) brParts.push("팩스 " + fmt(faxFee) + "원");
+        var brText = brParts.join(" + ") + " = " + fmt(pr.price + ovFee + faxFee) + "원";
+        if (pr.over) {
+          brText += " (기본 컬러 " + fmt(pr.over.inc) + "매 포함" +
+            (state.vol > pr.over.inc ? " · 초과 " + fmt(state.vol - pr.over.inc) + "매" : "") + ")";
+        } else if (pr.kind === "laser") {
+          brText += " (흑백 전용 · 컬러 추가 요금 없음)";
+        } else {
+          brText += " (플로터 · 잉크·용지 별도, 추가 매수 없음)";
+        }
+        elBreak.textContent = brText;
+      }
 
       elSpecs.innerHTML = "";
       var specList = pr.specs.slice();
@@ -271,6 +312,8 @@
       else if (pr.kind === "laser" && pr.fax === "option") faxChip = state.fax ? "팩스 옵션 +10,000원 포함" : "팩스 옵션 +10,000원";
       else if (pr.kind === "laser" && pr.fax === "none" && state.fax) faxChip = "팩스 기능 없음";
       if (faxChip) specList.push(faxChip);
+      if (pr.over) specList.push("기본 컬러 " + fmt(pr.over.inc) + "매 포함 · 초과 " + fmt(pr.over.unit) + "매당 +" + fmt(pr.over.fee) + "원");
+      else if (pr.kind === "laser") specList.push("흑백 전용 · 컬러 추가 요금 없음");
       specList.forEach(function (s) {
         var sp = d.createElement("span");
         sp.textContent = s;
@@ -289,7 +332,7 @@
           elWarn.textContent = "";
         }
       }
-      if (elVat) elVat.textContent = faxFeeOf(pr) ? "팩스 옵션 +10,000원 포함 · VAT 별도" : "VAT 별도";
+      if (elVat) elVat.textContent = "VAT 별도";
 
       elAlts.innerHTML = "";
       var label = d.createElement("span");
@@ -310,7 +353,7 @@
       var isPlotter = state.type === "plotter";
       var forText = TYPE_LABEL[state.type] + " · " + IND[state.industry].label;
       if (!isPlotter) {
-        forText += " · " + state.paper + " · 월 " + fmt(state.vol) + "매";
+        forText += " · " + state.paper + " · 월 컬러 " + fmt(state.vol) + "매";
         if (state.fax) forText += " · 팩스 필요";
       }
       elFor.textContent = forText;

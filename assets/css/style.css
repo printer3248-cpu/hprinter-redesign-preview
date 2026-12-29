@@ -332,6 +332,7 @@ input[type="range"].range::-moz-range-thumb {
 .res-price .num { font-size: 22px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .res-price .unit { font-size: 12px; font-weight: 700; }
 .res-price small { font-size: 10.5px; color: rgba(255, 255, 255, .52); margin-left: 3px; }
+.res-break { margin-top: 4px; font-size: 11px; font-weight: 600; line-height: 1.45; color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; word-break: keep-all; }
 .res-specs { position: relative; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .res-specs span {
   display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 7px;
