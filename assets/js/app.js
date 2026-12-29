@@ -134,28 +134,29 @@
   //  - 플로터: 디자인·마케팅 HP Z6PS / 건설·설계 HP T850 / 기본 입문 HP T250
   var P = {
     // 잉크젯 (팩스 무료)
-    l6191:   { key: "l6191",   short: "엡손 L6191",     brand: "EPSON",   kind: "inkjet", fax: "free",   name: "엡손 L6191 A4 컬러 무한잉크 복합기",       price: 25000,  img: "assets/products/p2246.jpg?v=20261229", specs: ["월 100매 · 5년 약정", "정품 잉크·소모품 무상", "A4 컬러 무한잉크"] },
-    hp9010:  { key: "hp9010",  short: "HP 9010",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 프로 9010 A4 무한잉크 복합기", price: 30000,  img: "assets/products/p946.jpg?v=20261229",  specs: ["월 1,000매 미만 추천", "기본 500매 · 3년 약정", "A4 무한잉크 복합기"] },
-    hp8710:  { key: "hp8710",  short: "HP 8710",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 8710 A4 무한잉크 복합기",      price: 30000,  img: "assets/products/p78.jpg?v=20261229",   specs: ["월 1,000~3,000매 추천", "기본 500매 · 3년 약정", "A4 무한잉크 복합기"] },
-    gx7192:  { key: "gx7192",  short: "캐논 GX7192",    brand: "CANON",   kind: "inkjet", fax: "free",   name: "캐논 GX7192 A4 무한잉크 복합기",           price: 35000,  img: "assets/products/p914.jpg?v=20261229",  specs: ["A4 무한잉크 · 3년 약정", "기본 500매", "실속 A4 컬러"] },
-    hp7720:  { key: "hp7720",  short: "HP 7720",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 7720 A3 무한잉크 복합기",      price: 35000,  img: "assets/products/p801.jpg?v=20261229",  specs: ["월 100~2,000매 미만", "A3 인쇄 가능 · A3 스캔 불가", "용지함 1개 · 기본 500매"] },
-    hp7740:  { key: "hp7740",  short: "HP 7740",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 7740 A3 무한잉크 복합기",      price: 40000,  img: "assets/products/p786.jpg?v=20261229",  specs: ["월 100~4,000매", "A3 인쇄·스캔 · ADF", "기본 500매 · 3년 약정"] },
+    l6191:   { key: "l6191",   short: "엡손 L6191",     brand: "EPSON",   kind: "inkjet", fax: "free",   name: "엡손 L6191 A4 컬러 무한잉크 복합기",       price: 25000,  img: "assets/products/p2246.jpg?v=20261229c", specs: ["월 100매 · 5년 약정", "정품 잉크·소모품 무상", "A4 컬러 무한잉크"] },
+    hp9010:  { key: "hp9010",  short: "HP 9010",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 프로 9010 A4 무한잉크 복합기", price: 30000,  img: "assets/products/p946.jpg?v=20261229c",  specs: ["월 1,000매 미만 추천", "기본 500매 · 3년 약정", "A4 무한잉크 복합기"] },
+    hp8710:  { key: "hp8710",  short: "HP 8710",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 8710 A4 무한잉크 복합기",      price: 30000,  img: "assets/products/p78.jpg?v=20261229c",   specs: ["월 1,000~3,000매 추천", "기본 500매 · 3년 약정", "A4 무한잉크 복합기"] },
+    gx7192:  { key: "gx7192",  short: "캐논 GX7192",    brand: "CANON",   kind: "inkjet", fax: "free",   name: "캐논 GX7192 A4 무한잉크 복합기",           price: 35000,  img: "assets/products/p914.jpg?v=20261229c",  specs: ["A4 무한잉크 · 3년 약정", "기본 500매", "실속 A4 컬러"] },
+    hp7720:  { key: "hp7720",  short: "HP 7720",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 7720 A3 무한잉크 복합기",      price: 35000,  img: "assets/products/p801.jpg?v=20261229c",  specs: ["월 100~2,000매 미만", "A3 인쇄 가능 · A3 스캔 불가", "용지함 1개 · 기본 500매"] },
+    hp7740:  { key: "hp7740",  short: "HP 7740",        brand: "HP",      kind: "inkjet", fax: "free",   name: "HP 오피스젯 7740 A3 무한잉크 복합기",      price: 40000,  img: "assets/products/p786.jpg?v=20261229c",  specs: ["월 100~4,000매", "A3 인쇄·스캔 · ADF", "기본 500매 · 3년 약정"] },
     // 레이저 (팩스 option = 대형 A3 레이저만 +10,000원 / none = 팩스 미지원)
-    mono:    { key: "mono",    short: "캐논 흑백 소형", brand: "CANON",   kind: "laser",  fax: "none",   name: "캐논 흑백 레이저 소형 프린터",             price: 20000,  img: "assets/products/p2245.jpg?v=20261229", specs: ["월 100매(흑백) · 3년 약정", "초과 흑백 10원", "A4 흑백 전용"] },
-    kyo5526: { key: "kyo5526", short: "교세라 5526",    brand: "KYOCERA", kind: "laser",  fax: "none",   name: "교세라 5526 A4 컬러 레이저 복합기",        price: 40000,  img: "assets/products/p1067.jpg?v=20261229", specs: ["흑백 100매 · 컬러 100매", "3년 약정", "A4 컬러 레이저"] },
-    d321:    { key: "d321",    short: "신도리코 D321",  brand: "SINDOH",  kind: "laser",  fax: "option", name: "신도리코 D321 A3 컬러 레이저 복합기",      price: 50000,  img: "assets/products/p1083.jpg?v=20261229", specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "실속 A3 컬러 레이저"] },
-    c2000:   { key: "c2000",   short: "리코 IM C2000",  brand: "RICOH",   kind: "laser",  fax: "option", name: "리코 IM C2000 A3 컬러 레이저 복합기",      price: 70000,  img: "assets/products/p910.jpg?v=20261229",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "화질 좋은 디자인용 A3"] },
-    c3226:   { key: "c3226",   short: "캐논 iR C3226",  brand: "CANON",   kind: "laser",  fax: "option", name: "캐논 iR C3226 A3 컬러 레이저 복합기",      price: 90000,  img: "assets/products/p595.jpg?v=20261229",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "자동 양면 · ADF"] },
-    d450:    { key: "d450",    short: "신도리코 D450",  brand: "SINDOH",  kind: "laser",  fax: "option", name: "신도리코 D450 A3 컬러 레이저 복합기",      price: 100000, img: "assets/products/p799.jpg?v=20261229",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "고속 · 대량 출력"] },
+    mono:    { key: "mono",    short: "캐논 흑백 소형", brand: "CANON",   kind: "laser",  fax: "none",   name: "캐논 흑백 레이저 소형 프린터",             price: 20000,  img: "assets/products/p2245.jpg?v=20261229c", specs: ["월 100매(흑백) · 3년 약정", "초과 흑백 10원", "A4 흑백 전용"] },
+    kyo5526: { key: "kyo5526", short: "교세라 5526",    brand: "KYOCERA", kind: "laser",  fax: "none",   name: "교세라 5526 A4 컬러 레이저 복합기",        price: 40000,  img: "assets/products/p1067.jpg?v=20261229c", specs: ["흑백 100매 · 컬러 100매", "3년 약정", "A4 컬러 레이저"] },
+    d321:    { key: "d321",    short: "신도리코 D321",  brand: "SINDOH",  kind: "laser",  fax: "option", name: "신도리코 D321 A3 컬러 레이저 복합기",      price: 50000,  img: "assets/products/p1083.jpg?v=20261229c", specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "실속 A3 컬러 레이저"] },
+    c2000:   { key: "c2000",   short: "리코 IM C2000",  brand: "RICOH",   kind: "laser",  fax: "option", name: "리코 IM C2000 A3 컬러 레이저 복합기",      price: 70000,  img: "assets/products/p910.jpg?v=20261229c",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "화질 좋은 디자인용 A3"] },
+    c3226:   { key: "c3226",   short: "캐논 iR C3226",  brand: "CANON",   kind: "laser",  fax: "option", name: "캐논 iR C3226 A3 컬러 레이저 복합기",      price: 90000,  img: "assets/products/p595.jpg?v=20261229c",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "자동 양면 · ADF"] },
+    d450:    { key: "d450",    short: "신도리코 D450",  brand: "SINDOH",  kind: "laser",  fax: "option", name: "신도리코 D450 A3 컬러 레이저 복합기",      price: 100000, img: "assets/products/p799.jpg?v=20261229c",  specs: ["흑백 1,000매 · 컬러 100매", "3년 약정", "고속 · 대량 출력"] },
     // 플로터
-    t250:    { key: "t250",    short: "HP T250",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T250 A1·A2 플로터",           price: 60000,  img: "assets/products/p1012.jpg?v=20261229", specs: ["기본 매수 없음", "3년 약정", "잉크 옵션 · 롤 용지 별도"] },
-    t850:    { key: "t850",    short: "HP T850",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T850 A0 36인치 플로터",       price: 90000,  img: "assets/products/p2231.jpg?v=20261229", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] },
-    z6ps:    { key: "z6ps",    short: "HP Z6PS",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 Z6PS 포토플로터",             price: 100000, img: "assets/products/p2232.jpg?v=20261229", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] },
-    t1600:   { key: "t1600",   short: "HP T1600",       brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T1600 A0 도면플로터",         price: 140000, img: "assets/products/p2240.jpg?v=20261229", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] }
+    t250:    { key: "t250",    short: "HP T250",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T250 A1·A2 플로터",           price: 60000,  img: "assets/products/p1012.jpg?v=20261229c", specs: ["기본 매수 없음", "3년 약정", "잉크 옵션 · 롤 용지 별도"] },
+    t850:    { key: "t850",    short: "HP T850",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T850 A0 36인치 플로터",       price: 90000,  img: "assets/products/p2231.jpg?v=20261229c", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] },
+    z6ps:    { key: "z6ps",    short: "HP Z6PS",        brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 Z6PS 포토플로터",             price: 100000, img: "assets/products/p2232.jpg?v=20261229c", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] },
+    t1600:   { key: "t1600",   short: "HP T1600",       brand: "HP",      kind: "plotter", fax: "na",    name: "HP 디자인젯 T1600 A0 도면플로터",         price: 140000, img: "assets/products/p2240.jpg?v=20261229c", specs: ["기본 매수 없음", "3년 약정", "정품 잉크·용지 별도"] }
   };
 
   // 추가 매수 요금 (2026-12-29 사용자 확정 기준) — 컬러 출력량 기준
-  //  · 잉크젯: 기본 매수 초과 시 1,000매마다 +10,000원 (HP 9010·8710·7720·7740·GX7192 500매 / 엡손 L6191 100매)
+  //  · 잉크젯: 기본 매수 초과 시 1,000매 단위 올림 +10,000원 (HP 9010·8710·7720·7740·GX7192 500매 / 엡손 L6191 100매)
+  //    → 기본 500매 기준 500매 +0원, 600~1,500매 +10,000원, 1,600~2,500매 +20,000원, 2,600~3,500매 +30,000원
   //  · 컬러 레이저: 기본 컬러 100매 초과 시 100매마다 +8,000원 (교세라 5526·신도리코 D321·리코 C2000·캐논 C3226·신도리코 D450)
   //  · 캐논 흑백 소형(mono)·플로터는 추가 매수 요금 없음
   //    inc = 기본 포함 컬러 매수, unit = 과금 단위 매수, fee = 단위당 추가 요금
@@ -269,9 +270,14 @@
     function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
     function faxFeeOf(p) { return (state.fax && p.fax === "option") ? FAX_FEE : 0; }
     // 추가 매수 요금: 컬러 출력량(vol)이 기본 포함 매수(inc)를 넘은 만큼 과금 단위(unit)마다 fee
+    //  · 잉크젯(unit 1000): 초과분을 1,000매 단위로 올림(Math.ceil) — 600매만 넘어도 +10,000원
+    //  · 컬러 레이저(unit 100): 기존대로 초과 100매 단위(Math.floor) +8,000원
     function overFeeOf(p) {
       if (!p.over) return 0;
-      return Math.floor(Math.max(0, state.vol - p.over.inc) / p.over.unit) * p.over.fee;
+      var extra = Math.max(0, state.vol - p.over.inc);
+      if (extra <= 0) return 0;
+      if (p.over.unit === 1000) return Math.ceil(extra / p.over.unit) * p.over.fee;
+      return Math.floor(extra / p.over.unit) * p.over.fee;
     }
     function priceOf(k) { return P[k].price + faxFeeOf(P[k]) + overFeeOf(P[k]); }
 
@@ -312,7 +318,7 @@
       else if (pr.kind === "laser" && pr.fax === "option") faxChip = state.fax ? "팩스 옵션 +10,000원 포함" : "팩스 옵션 +10,000원";
       else if (pr.kind === "laser" && pr.fax === "none" && state.fax) faxChip = "팩스 기능 없음";
       if (faxChip) specList.push(faxChip);
-      if (pr.over) specList.push("기본 컬러 " + fmt(pr.over.inc) + "매 포함 · 초과 " + fmt(pr.over.unit) + "매당 +" + fmt(pr.over.fee) + "원");
+      if (pr.over) specList.push("기본 컬러 " + fmt(pr.over.inc) + "매 포함 · 초과 " + fmt(pr.over.unit) + (pr.over.unit === 1000 ? "매 단위 올림 +" : "매당 +") + fmt(pr.over.fee) + "원");
       else if (pr.kind === "laser") specList.push("흑백 전용 · 컬러 추가 요금 없음");
       specList.forEach(function (s) {
         var sp = d.createElement("span");
