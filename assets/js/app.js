@@ -308,7 +308,7 @@
       });
 
       var isPlotter = state.type === "plotter";
-      var forText = IND[state.industry].label + " · " + TYPE_LABEL[state.type];
+      var forText = TYPE_LABEL[state.type] + " · " + IND[state.industry].label;
       if (!isPlotter) {
         forText += " · " + state.paper + " · 월 " + fmt(state.vol) + "매";
         if (state.fax) forText += " · 팩스 필요";

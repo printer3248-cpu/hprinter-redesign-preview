@@ -93,6 +93,15 @@
         </div>
 
         <div class="calc-step">
+          <div class="calc-label"><span>장비 방식</span><small>고른 방식 안에서 출력량에 맞춰 추천</small></div>
+          <div class="seg seg-3" role="group" aria-label="장비 방식 선택">
+            <button type="button" data-group="type" data-val="inkjet" aria-pressed="true">잉크젯</button>
+            <button type="button" data-group="type" data-val="laser" aria-pressed="false">레이저</button>
+            <button type="button" data-group="type" data-val="plotter" aria-pressed="false">A0·A1 플로터</button>
+          </div>
+        </div>
+
+        <div class="calc-step">
           <div class="calc-label"><span>업종</span></div>
           <div class="seg seg-3" role="group" aria-label="업종 선택">
             <button type="button" data-group="industry" data-val="office" aria-pressed="true">일반 사무실</button>
@@ -101,15 +110,6 @@
             <button type="button" data-group="industry" data-val="tax" aria-pressed="false">세무·회계·법무</button>
             <button type="button" data-group="industry" data-val="construction" aria-pressed="false">건설·설계</button>
             <button type="button" data-group="industry" data-val="design" aria-pressed="false">디자인·마케팅</button>
-          </div>
-        </div>
-
-        <div class="calc-step">
-          <div class="calc-label"><span>장비 방식</span><small>고른 방식 안에서 출력량에 맞춰 추천</small></div>
-          <div class="seg seg-3" role="group" aria-label="장비 방식 선택">
-            <button type="button" data-group="type" data-val="inkjet" aria-pressed="true">잉크젯</button>
-            <button type="button" data-group="type" data-val="laser" aria-pressed="false">레이저</button>
-            <button type="button" data-group="type" data-val="plotter" aria-pressed="false">A0·A1 플로터</button>
           </div>
         </div>
 
@@ -140,7 +140,7 @@
         </div>
 
         <div class="calc-result" id="calcResult" aria-live="polite">
-          <div class="res-top"><span>추천 기종</span><em id="resFor">일반 사무실 · 잉크젯 · A4 · 월 500매</em></div>
+          <div class="res-top"><span>추천 기종</span><em id="resFor">잉크젯 · 일반 사무실 · A4 · 월 500매</em></div>
           <div class="res-main">
             <div class="res-thumb"><img id="resImg" src="assets/products/p946.jpg" alt="HP 오피스젯 프로 9010 A4 무한잉크 복합기" width="78" height="78"></div>
             <div class="res-info">
